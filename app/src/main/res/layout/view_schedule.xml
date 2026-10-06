@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/schedule_page" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView style="@style/AppTextAppearance.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="课表" />
+        <TextView style="@style/AppTextAppearance.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="按周次查看课程，点击课程查看七项字段。" />
+        <Button android:id="@+id/action_week_view" style="@style/AppButtonPrimary" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:text="打开周视图" />
+        <Button android:id="@+id/action_add_course" style="@style/AppButton.Outlined" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:text="添加课程" />
+        <Button android:id="@+id/action_schedule_semester" style="@style/AppButton.Text" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="设置学期起始日期" />
+        <LinearLayout android:id="@+id/schedule_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:orientation="vertical">
+            <TextView android:id="@+id/schedule_summary_title" style="@style/AppTextAppearance.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="本周最早课程" />
+            <TextView android:id="@+id/schedule_summary_body" style="@style/AppTextAppearance.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="暂无课程" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

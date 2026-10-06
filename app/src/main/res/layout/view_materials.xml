@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/materials_page" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView style="@style/AppTextAppearance.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="资料" />
+        <TextView style="@style/AppTextAppearance.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="导入、记录和归档你的课程资料。" />
+        <Button android:id="@+id/action_material_file" style="@style/AppButtonPrimary" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:text="选择文件" />
+        <Button android:id="@+id/action_material_photo" style="@style/AppButton.Outlined" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:text="拍照" />
+        <Button android:id="@+id/action_material_text" style="@style/AppButton.Outlined" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="8dp" android:text="粘贴文本" />
+        <Button android:id="@+id/action_material_json" style="@style/AppButton.Text" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="导入解析结果" />
+        <Button android:id="@+id/action_archive" style="@style/AppButton.Text" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="查看资料归档" />
+        <Button android:id="@+id/action_delete_document" style="@style/AppButton.Text" android:layout_width="match_parent" android:layout_height="48dp" android:text="删除原文件" />
+        <TextView android:id="@+id/materials_summary" style="@style/AppTextAppearance.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_card" android:text="暂无资料" />
+    </LinearLayout>
+</ScrollView>

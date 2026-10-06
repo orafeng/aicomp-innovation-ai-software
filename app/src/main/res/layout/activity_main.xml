@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/activity_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/surfaceContainer">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:paddingStart="20dp" android:paddingEnd="12dp" android:gravity="center_vertical" android:background="@color/surface">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/app_title" style="@style/AppTextAppearance.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="智校园" />
+            <TextView android:id="@+id/app_subtitle" style="@style/AppTextAppearance.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="学习安排，一目了然" />
+        </LinearLayout>
+        <Button android:id="@+id/action_semester" style="@style/AppButton.Text" android:layout_width="wrap_content" android:layout_height="48dp" android:text="学期设置" android:contentDescription="设置学期起始日期" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/content_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/bottom_navigation" android:layout_width="match_parent" android:layout_height="80dp" android:paddingTop="4dp" android:paddingBottom="8dp" android:background="@color/surface" android:orientation="horizontal" android:elevation="4dp">
+        <Button android:id="@+id/nav_home" style="@style/AppButton.Text" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:drawableTop="@drawable/ic_home" android:text="首页" android:contentDescription="首页" />
+        <Button android:id="@+id/nav_schedule" style="@style/AppButton.Text" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:drawableTop="@drawable/ic_schedule" android:text="课表" android:contentDescription="课表" />
+        <Button android:id="@+id/nav_materials" style="@style/AppButton.Text" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:drawableTop="@drawable/ic_folder" android:text="资料" android:contentDescription="资料" />
+        <Button android:id="@+id/nav_pending" style="@style/AppButton.Text" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:drawableTop="@drawable/ic_pending" android:text="待处理" android:contentDescription="待处理" />
+    </LinearLayout>
+</LinearLayout>
