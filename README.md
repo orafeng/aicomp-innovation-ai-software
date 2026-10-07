@@ -10,6 +10,7 @@
 - 成绩测算：按课程考核权重计算；缺少权重或成绩时明确阻断，不猜测结果。
 - 通知审核：对比同一事项的新旧通知，展示字段差异和受影响任务；用户确认前不自动修改任务。
 - 本地优先：演示数据和状态保存在设备本地，不依赖服务器或教务系统接口。
+- 系统栏适配：在 Android 15 及以上版本为状态栏、导航栏和显示缺口预留安全区域。
 
 应用内的解析数据是离线演示夹具，用于验证数据流和界面，不代表真实 OCR 或大模型准确率。在线 OCR、提醒同步、账号体系和复杂冲突处理尚未接入。
 
@@ -24,6 +25,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 `
   -ToolsRoot C:\path\to\.android-build-tools `
   -SdkPath C:\path\to\Android\Sdk
 ```
+
+Windows Android 工具链路径请使用 ASCII 字符；脚本会将工程复制到 ASCII 临时目录，并在 SDK 路径含非 ASCII 字符时直接提示改用可访问的 ASCII 路径。
 
 脚本会在纯 ASCII 临时目录构建，并将调试 APK 写入 `build/zhixiaoyuan-debug.apk`。仓库不提交构建产物、密钥或本地 SDK 路径。
 

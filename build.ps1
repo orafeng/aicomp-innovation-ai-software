@@ -47,6 +47,9 @@ if (-not $gradle -or -not (Test-Path -LiteralPath $gradle)) { throw "找不到 G
 
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 robocopy $deliver $work /E /XD build .gradle .idea /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($sdk -match '[^\x00-\x7F]') {
+    throw "Android SDK path must use ASCII characters. Use an ASCII SDK path: $sdk"
+}
 $encodedSdk = $sdk.Replace('\', '\\')
 Set-Content -Path (Join-Path $work 'local.properties') -Value "sdk.dir=$encodedSdk" -Encoding ascii
 

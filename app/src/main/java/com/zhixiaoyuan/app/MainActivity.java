@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Build;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.LayoutInflater;
@@ -24,6 +25,9 @@ import android.widget.DatePicker;
 import android.app.DatePickerDialog;
 
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -64,6 +68,24 @@ public class MainActivity extends Activity {
         return view;
     }
 
+    /** Keep the app content clear of system bars and display cutouts on Android 15+. */
+    private void applySystemBarInsets() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return;
+        View root = findViewById(R.id.activity_root);
+        int left = root.getPaddingLeft();
+        int top = root.getPaddingTop();
+        int right = root.getPaddingRight();
+        int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
+            Insets safeInsets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(left + safeInsets.left, top + safeInsets.top,
+                    right + safeInsets.right, bottom + safeInsets.bottom);
+            return windowInsets;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         store = new LocalStore(this);
@@ -102,6 +124,7 @@ public class MainActivity extends Activity {
     private void render() {
         if (contentContainer == null) {
             setContentView(R.layout.activity_main);
+            applySystemBarInsets();
             contentContainer = findViewById(R.id.content_container);
             findViewById(R.id.action_semester).setOnClickListener(view -> chooseSemesterStart());
             findViewById(R.id.nav_home).setOnClickListener(view -> showPage(0));
