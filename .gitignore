@@ -1,10 +1,20 @@
-.gradle/
-.idea/
-build/
-local.properties
-*.iml
-*.apk
-*.aab
-captures/
+node_modules/
+out/
+release/
+dist/
+*.log
 .DS_Store
-Thumbs.db
+build/ui*.png
+build/window.png
+build/screenshot.png
+.env
+.env.local
+credentials.json
+# web build outputs
+dist-web/
+server/.build/
+
+# scratch workspaces used for manual checks
+build/ws-demo/
+build/*.png
+

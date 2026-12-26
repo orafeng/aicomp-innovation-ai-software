@@ -1,0 +1,126 @@
+/* Focused visual treatment for the day/night switch. */
+
+/* ---------------------------------------------------------- theme switch --- */
+
+.theme-toggle {
+  --tt-knob: 16px;
+  --tt-inset: 6px;
+  --tt-travel: 34px;
+  --tt-track-w: calc(var(--tt-travel) + var(--tt-knob) + 2 * var(--tt-inset));
+  --tt-track-h: calc(var(--tt-knob) + 2 * var(--tt-inset));
+  --tt-radius: calc(var(--tt-track-h) / 2);
+  --tt-border: 3px;
+  position: relative;
+  flex: none;
+  width: calc(var(--tt-track-w) + 2 * var(--tt-border));
+  min-height: 44px;
+  height: 44px;
+  -webkit-app-region: no-drag;
+}
+
+.theme-toggle .switch-label {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: pointer;
+  border-radius: calc(var(--tt-radius) + var(--tt-border));
+  -webkit-app-region: no-drag;
+}
+
+.theme-toggle .checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-toggle .slider {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--tt-track-w);
+  height: var(--tt-track-h);
+  border: 1px solid color-mix(in oklab, var(--ds-theme-toggle-ring) 78%, transparent);
+  border-radius: var(--tt-radius);
+  background: var(--ds-theme-toggle-track-day);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--ds-text-primary) 10%, transparent);
+  transition: background-color var(--motion-duration-slow) var(--motion-ease-out),
+    border-color var(--motion-duration-slow) var(--motion-ease-out),
+    box-shadow var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+.theme-toggle .checkbox:checked ~ .slider {
+  border-color: color-mix(in oklab, var(--ds-theme-toggle-ring) 92%, transparent);
+  background: var(--ds-theme-toggle-track-night);
+}
+
+.theme-toggle .knob {
+  position: absolute;
+  top: calc(var(--tt-inset) - 1px);
+  left: calc(var(--tt-inset) - 1px);
+  width: var(--tt-knob);
+  height: var(--tt-knob);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ds-theme-toggle-sun-ink);
+  box-shadow: 0 1px 2px color-mix(in oklab, #000000 24%, transparent);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-out),
+    background-color var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+.theme-toggle .checkbox:checked ~ .slider .knob {
+  transform: translateX(0);
+  background: var(--ds-theme-toggle-ink);
+}
+
+.theme-toggle .checkbox:not(:checked) ~ .slider .knob {
+  transform: translateX(var(--tt-travel));
+}
+
+.theme-toggle .knob-bite {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76.9%;
+  height: 76.9%;
+  margin: -38.45% 0 0 -38.45%;
+  border-radius: 50%;
+  background: var(--ds-theme-toggle-sun-core);
+  transform: scale(0);
+  transition: transform var(--motion-duration-slow) var(--motion-ease-out),
+    background-color var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+.theme-toggle .checkbox:checked ~ .slider .knob-bite {
+  background: var(--ds-theme-toggle-track-night);
+  transform: translate(4.54px, -4.54px) scale(1);
+}
+
+.theme-toggle .checkbox:focus-visible ~ .slider {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 3px;
+}
+
+.topbar .theme-toggle {
+  margin-left: auto;
+  margin-right: 12px;
+}
+
+.topbar .theme-toggle + .topbar-actions {
+  margin-left: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .slider,
+  .theme-toggle .knob,
+  .theme-toggle .knob-bite {
+    transition: none !important;
+    animation: none !important;
+  }
+}
